@@ -247,7 +247,7 @@ function solve_balance_λ(sys, subst_bal_eq_λ) # should be standard
 #	bal_eq = substitute_unknown_flows_λ(sys)
 	#num_use_eq = GasChromatographySystems.unknowns_in_flow_balances(sys)[2]
 	if length(i_unknown_p) == length(subst_bal_eq_λ)
-		a, b, lin = Symbolics.linear_expansion(subst_bal_eq_λ , [P²[i_unknown_p[i]] for i=1:length(i_unknown_p)])
+		a, b, lin = Symbolics.linear_expansion(subst_bal_eq_λ , Num[P²[i_unknown_p[i]] for i=1:length(i_unknown_p)])
 		if lin == true
 			sol = _linear_expansion_solve(a, b)
 		else
@@ -272,7 +272,7 @@ function solve_balance_λ(sys, subst_bal_eq_λ) # should be standard
 		# which here is just the order of the pressure points in the system
 		# solution `sol` follows the same order
 		# a different order of the flow balance equations `subst_bal_eq_λ` (e.g. because balance equations for unknown outer pressures points are appended at the end of the flow balance equation array)
-		a, b, lin = Symbolics.linear_expansion([subst_bal_eq_λ[x] for x in bal_eq_i], [P²[i_unknown_p[i]] for i=1:length(i_unknown_p)])
+		a, b, lin = Symbolics.linear_expansion([subst_bal_eq_λ[x] for x in bal_eq_i], Num[P²[i_unknown_p[i]] for i=1:length(i_unknown_p)])
 		if lin == true
 			sol = _linear_expansion_solve(a, b)
 		else
@@ -290,7 +290,7 @@ function solve_balance_κ(sys, subst_bal_eq_κ)
 #	bal_eq = substitute_unknown_flows_κ(sys)
 	#num_use_eq = GasChromatographySystems.unknowns_in_flow_balances(sys)[2]
 	if length(i_unknown_p) == length(subst_bal_eq_κ)
-		a, b, lin = Symbolics.linear_expansion(subst_bal_eq_κ , [P²[i_unknown_p[i]] for i=1:length(i_unknown_p)])
+		a, b, lin = Symbolics.linear_expansion(subst_bal_eq_κ , Num[P²[i_unknown_p[i]] for i=1:length(i_unknown_p)])
 		if lin == true
 			sol = _linear_expansion_solve(a, b)
 		else
@@ -315,7 +315,7 @@ function solve_balance_κ(sys, subst_bal_eq_κ)
 		# which here is just the order of the pressure points in the system
 		# solution `sol` follows the same order
 		# a different order of the flow balance equations `subst_bal_eq_κ` (e.g. because balance equations for unknown outer pressures points are appended at the end of the flow balance equation array)
-		a, b, lin = Symbolics.linear_expansion([subst_bal_eq_κ[x] for x in bal_eq_i], [P²[i_unknown_p[i]] for i=1:length(i_unknown_p)])
+		a, b, lin = Symbolics.linear_expansion([subst_bal_eq_κ[x] for x in bal_eq_i], Num[P²[i_unknown_p[i]] for i=1:length(i_unknown_p)])
 		if lin == true
 			sol = _linear_expansion_solve(a, b)
 		else
